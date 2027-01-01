@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OdometerDichotomy.length_g",
+    "OdometerDichotomy.g_inj",
+    "OdometerDichotomy.dichotomy_eigenvalues",
+    "OdometerDichotomy.dichotomy_clocks",
+    "OdometerDichotomy.frequency_half",
+    "OdometerDichotomy.odometer_factor",
+    "OdometerDichotomy.missing_eigenvalue",
+    "OdometerDichotomy.weakly_mixing",
+    "OdometerDichotomy.totally_ergodic",
+    "OdometerDichotomy.countably_many"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
