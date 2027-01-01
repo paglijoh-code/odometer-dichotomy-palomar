@@ -1,6 +1,7 @@
 module
 
 public import OdometerDichotomy.Kolakoski
+public import OdometerDichotomy.Statement
 
 @[expose] public section
 
@@ -9,32 +10,6 @@ public import OdometerDichotomy.Kolakoski
 namespace OdometerDichotomy.DB
 
 open List
-
-/-- `bump r` adds one to the first entry (`[1]` for the empty list). -/
-def _root_.OdometerDichotomy.bump : List ℕ → List ℕ
-  | [] => [1]
-  | n :: r => (n + 1) :: r
-
-/-- Run lengths of a word, in order. -/
-def _root_.OdometerDichotomy.rl : List Bool → List ℕ
-  | [] => []
-  | a :: w => match w with
-    | [] => [1]
-    | b :: _ => if a = b then bump (rl w) else 1 :: rl w
-
-/-- Drop a leading `1`. -/
-def _root_.OdometerDichotomy.d1 (r : List ℕ) : List ℕ := if r.head? = some 1 then r.tail else r
-
-/-- Drop a trailing `1`. -/
-def _root_.OdometerDichotomy.dl (r : List ℕ) : List ℕ := if r.getLast? = some 1 then r.dropLast else r
-
-/-- The derivative of a finite word: its run lengths, with a run of length 1 deleted at each end where one occurs,
-as a word over `{1, 2}` (`true` is the letter 2). It is meant for words whose runs have length 1 or 2; a longer
-run gives the letter 1. The paper uses only the derivative `Δ` of two-sided sequences. -/
-def _root_.OdometerDichotomy.Dw (w : List Bool) : List Bool := (dl (d1 (rl w))).map (· == 2)
-
-/-- `w` is smooth: none of `w, D(w), D²(w), …` has a run of length `≥ 3`. -/
-def _root_.OdometerDichotomy.Smooth (w : List Bool) : Prop := ∀ k, ∀ n ∈ rl (Dw^[k] w), n ≤ 2
 
 lemma rl_cons (a : Bool) (w : List Bool) :
     rl (a :: w) = if w.head? = some a then bump (rl w) else 1 :: rl w := by

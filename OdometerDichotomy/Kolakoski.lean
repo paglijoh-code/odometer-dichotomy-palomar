@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import OdometerDichotomy.Statement
 
 @[expose] public section
 
@@ -9,9 +9,6 @@ public import Mathlib
 section
 
 namespace OdometerDichotomy
-
-/-- Numerical value of a letter: `false ↦ 1`, `true ↦ 2`. -/
-def val (x : Bool) : ℕ := if x then 2 else 1
 
 /-- Run expansion with phase `b` (first run has colour `b`, i.e. the letter `1 + b`). -/
 def E (b : Bool) : List Bool → List Bool

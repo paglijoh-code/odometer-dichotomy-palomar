@@ -4,6 +4,7 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Perm.Finite
 public import Mathlib.Tactic
+public import OdometerDichotomy.Statement
 
 @[expose] public section
 
@@ -15,18 +16,8 @@ open List
 
 variable (v : Bool → ℕ)
 
-/-- The word with run lengths `w` and first letter `c`. (This is not the space `X` of the paper, which is `Xs`.) -/
-def _root_.OdometerDichotomy.X (c : Bool) : List Bool → List Bool
-  | [] => []
-  | x :: w => replicate (v x) c ++ X (!c) w
-
 /-- The sum of the letters. -/
 def S (w : List Bool) : ℕ := (w.map v).sum
-
-/-- The state `s` after crossing the word `w`. -/
-def _root_.OdometerDichotomy.g : List Bool → List Bool → List Bool
-  | _, [] => []
-  | w, c :: s => (c ^^ w.length.bodd) :: g (X v c w) s
 
 variable {v}
 @[simp] lemma X_nil (c : Bool) : X v c [] = [] := rfl

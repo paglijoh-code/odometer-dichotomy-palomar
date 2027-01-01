@@ -88,6 +88,7 @@ which the paper names. Names and file layout have changed.
 
 | File in `OdometerDichotomy/` | Content | In the paper |
 | --- | --- | --- |
+| `Statement.lean` | Definitions on words used by the statements, as in `Challenge.lean` | Section 2 |
 | `Kolakoski.lean` | Run expansion and the Kolakoski sequence | background |
 | `Smooth.lean` | Smooth words and their derivatives | Section 2 |
 | `Ergodic.lean` | Birkhoff's theorem, mean convergence and the ergodic decomposition | general ergodic theory |

@@ -12,4 +12,5 @@ public import OdometerDichotomy.Laws
 public import OdometerDichotomy.Lifts
 public import OdometerDichotomy.Sections
 public import OdometerDichotomy.Smooth
+public import OdometerDichotomy.Statement
 public import OdometerDichotomy.States
